@@ -1,0 +1,15 @@
+{
+  "feature_columns": [
+    "age",
+    "missing_documents",
+    "invalid_aadhaar",
+    "invalid_phone",
+    "incomplete_address",
+    "service_type_pension",
+    "service_type_ration_card",
+    "service_type_driving_license"
+  ],
+  "accuracy": 0.865,
+  "training_samples": 800,
+  "test_samples": 200
+}

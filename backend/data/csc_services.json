@@ -1,0 +1,30 @@
+{
+  "pension": {
+    "documents": [
+      "Aadhaar Card",
+      "Age Proof",
+      "Bank Passbook",
+      "Address Proof"
+    ],
+    "eligibility": "Applicant age must be above 60 years"
+  },
+
+  "scholarship": {
+    "documents": [
+      "Aadhaar Card",
+      "Income Certificate",
+      "School ID",
+      "Bank Passbook"
+    ],
+    "eligibility": "Student must be enrolled in school"
+  },
+
+  "ration": {
+    "documents": [
+      "Aadhaar Card",
+      "Address Proof",
+      "Family Details"
+    ],
+    "eligibility": "Low income family"
+  }
+}

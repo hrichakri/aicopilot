@@ -1,0 +1,70 @@
+{
+  "service_rules": {
+    "pension": {
+      "minimum_age": 60,
+      "required_documents": [
+        "age_proof",
+        "bank_passbook",
+        "address_proof",
+        "income_certificate"
+      ]
+    },
+    "ration_card": {
+      "minimum_age": 18,
+      "required_documents": [
+        "address_proof",
+        "income_certificate",
+        "photo"
+      ]
+    },
+    "driving_license": {
+      "minimum_age": 18,
+      "required_documents": [
+        "age_proof",
+        "address_proof",
+        "photo"
+      ]
+    },
+    "birth_certificate": {
+      "minimum_age": 0,
+      "required_documents": [
+        "hospital_certificate",
+        "parent_id"
+      ]
+    },
+    "income_certificate": {
+      "minimum_age": 18,
+      "required_documents": [
+        "address_proof",
+        "salary_slip"
+      ]
+    },
+    "caste_certificate": {
+      "minimum_age": 18,
+      "required_documents": [
+        "address_proof",
+        "caste_proof"
+      ]
+    },
+    "domicile_certificate": {
+      "minimum_age": 18,
+      "required_documents": [
+        "address_proof",
+        "residence_proof"
+      ]
+    }
+  },
+  "validation_patterns": {
+    "aadhaar": "^\\d{12}$",
+    "phone": "^\\d{10}$",
+    "email": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+  },
+  "risk_weights": {
+    "missing_document": 8,
+    "invalid_aadhaar": 20,
+    "invalid_phone": 10,
+    "age_mismatch": 30,
+    "incomplete_address": 12,
+    "base_risk": 10
+  }
+}

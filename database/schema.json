@@ -1,0 +1,83 @@
+{
+  "database": "csc_ai_copilot",
+  "collections": {
+    "operators": {
+      "description": "CSC operator accounts",
+      "schema": {
+        "operator_id": "string (unique)",
+        "name": "string",
+        "username": "string (unique)",
+        "password_hash": "string",
+        "center_name": "string",
+        "center_location": "string",
+        "phone": "string",
+        "email": "string",
+        "created_at": "datetime",
+        "last_login": "datetime",
+        "total_applications": "number",
+        "success_rate": "number"
+      },
+      "indexes": ["operator_id", "username"]
+    },
+    "applications": {
+      "description": "Submitted applications",
+      "schema": {
+        "application_id": "string (unique)",
+        "operator_id": "string (foreign key)",
+        "applicant_name": "string",
+        "age": "number",
+        "aadhaar": "string",
+        "phone": "string",
+        "email": "string",
+        "address": "string",
+        "service_type": "string",
+        "income": "number",
+        "documents": "array of strings",
+        "submission_date": "datetime",
+        "status": "string (pending/approved/rejected)",
+        "risk_score": "number",
+        "validation_errors": "array",
+        "ai_suggestions": "array"
+      },
+      "indexes": ["application_id", "operator_id", "service_type", "status"]
+    },
+    "rules": {
+      "description": "Service validation rules",
+      "schema": {
+        "rule_id": "string (unique)",
+        "service_type": "string",
+        "rule_name": "string",
+        "rule_type": "string (age/document/income/eligibility)",
+        "condition": "object",
+        "error_message": "string",
+        "severity": "string (error/warning)",
+        "active": "boolean"
+      },
+      "indexes": ["service_type", "rule_type"]
+    },
+    "rejection_patterns": {
+      "description": "Historical rejection data for ML training",
+      "schema": {
+        "pattern_id": "string (unique)",
+        "service_type": "string",
+        "rejection_reason": "string",
+        "frequency": "number",
+        "common_mistakes": "array",
+        "prevention_tips": "array",
+        "last_updated": "datetime"
+      },
+      "indexes": ["service_type"]
+    },
+    "validation_cache": {
+      "description": "Cached validation rules for offline mode",
+      "schema": {
+        "cache_id": "string (unique)",
+        "service_type": "string",
+        "rules_data": "object",
+        "cached_at": "datetime",
+        "expires_at": "datetime"
+      },
+      "indexes": ["service_type"]
+    }
+  }
+}

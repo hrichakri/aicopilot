@@ -1,0 +1,166 @@
+{
+  "training_data": [
+    {
+      "application_id": "APP001",
+      "service_type": "pension",
+      "age": 62,
+      "aadhaar_valid": true,
+      "documents_count": 3,
+      "address_complete": true,
+      "income": 50000,
+      "phone_valid": true,
+      "rejection_status": "approved",
+      "risk_score": 0.15
+    },
+    {
+      "application_id": "APP002",
+      "service_type": "pension",
+      "age": 58,
+      "aadhaar_valid": true,
+      "documents_count": 2,
+      "address_complete": true,
+      "income": 60000,
+      "phone_valid": true,
+      "rejection_status": "rejected",
+      "rejection_reason": "Age requirement not met",
+      "risk_score": 0.85
+    },
+    {
+      "application_id": "APP003",
+      "service_type": "ration_card",
+      "age": 35,
+      "aadhaar_valid": true,
+      "documents_count": 3,
+      "address_complete": true,
+      "income": 150000,
+      "phone_valid": true,
+      "rejection_status": "approved",
+      "risk_score": 0.20
+    },
+    {
+      "application_id": "APP004",
+      "service_type": "ration_card",
+      "age": 40,
+      "aadhaar_valid": false,
+      "documents_count": 2,
+      "address_complete": false,
+      "income": 200000,
+      "phone_valid": true,
+      "rejection_status": "rejected",
+      "rejection_reason": "Invalid Aadhaar, incomplete address",
+      "risk_score": 0.75
+    },
+    {
+      "application_id": "APP005",
+      "service_type": "driving_license",
+      "age": 22,
+      "aadhaar_valid": true,
+      "documents_count": 4,
+      "address_complete": true,
+      "income": null,
+      "phone_valid": true,
+      "rejection_status": "approved",
+      "risk_score": 0.10
+    },
+    {
+      "application_id": "APP006",
+      "service_type": "driving_license",
+      "age": 17,
+      "aadhaar_valid": true,
+      "documents_count": 3,
+      "address_complete": true,
+      "income": null,
+      "phone_valid": true,
+      "rejection_status": "rejected",
+      "rejection_reason": "Age requirement not met",
+      "risk_score": 0.90
+    },
+    {
+      "application_id": "APP007",
+      "service_type": "income_certificate",
+      "age": 30,
+      "aadhaar_valid": true,
+      "documents_count": 3,
+      "address_complete": true,
+      "income": 250000,
+      "phone_valid": true,
+      "rejection_status": "approved",
+      "risk_score": 0.12
+    },
+    {
+      "application_id": "APP008",
+      "service_type": "income_certificate",
+      "age": 28,
+      "aadhaar_valid": true,
+      "documents_count": 1,
+      "address_complete": true,
+      "income": 300000,
+      "phone_valid": false,
+      "rejection_status": "rejected",
+      "rejection_reason": "Missing required documents",
+      "risk_score": 0.70
+    },
+    {
+      "application_id": "APP009",
+      "service_type": "pension",
+      "age": 65,
+      "aadhaar_valid": true,
+      "documents_count": 3,
+      "address_complete": true,
+      "income": 80000,
+      "phone_valid": true,
+      "rejection_status": "approved",
+      "risk_score": 0.08
+    },
+    {
+      "application_id": "APP010",
+      "service_type": "caste_certificate",
+      "age": 25,
+      "aadhaar_valid": true,
+      "documents_count": 3,
+      "address_complete": true,
+      "income": null,
+      "phone_valid": true,
+      "rejection_status": "approved",
+      "risk_score": 0.18
+    }
+  ],
+  "rejection_patterns": [
+    {
+      "service_type": "pension",
+      "common_reasons": [
+        "Age below 60 years",
+        "Missing bank passbook",
+        "Incomplete address proof"
+      ],
+      "frequency": 35
+    },
+    {
+      "service_type": "ration_card",
+      "common_reasons": [
+        "Income exceeds limit",
+        "Missing income certificate",
+        "Invalid Aadhaar number"
+      ],
+      "frequency": 28
+    },
+    {
+      "service_type": "driving_license",
+      "common_reasons": [
+        "Age below 18 years",
+        "Missing photograph",
+        "Incomplete address proof"
+      ],
+      "frequency": 22
+    },
+    {
+      "service_type": "income_certificate",
+      "common_reasons": [
+        "Missing salary slip",
+        "Missing bank statement",
+        "Incomplete documentation"
+      ],
+      "frequency": 18
+    }
+  ]
+}

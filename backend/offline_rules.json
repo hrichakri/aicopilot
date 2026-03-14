@@ -1,0 +1,80 @@
+{
+  "version": "1.0",
+  "last_updated": "2024-01-15",
+  "offline_rules": {
+    "pension": {
+      "min_age": 60,
+      "required_documents": ["aadhaar_card", "age_proof", "bank_passbook"],
+      "income_limit": 100000,
+      "validations": {
+        "aadhaar": "^[0-9]{12}$",
+        "phone": "^[0-9]{10}$",
+        "age_check": "age >= 60"
+      }
+    },
+    "ration_card": {
+      "min_age": 18,
+      "required_documents": ["aadhaar_card", "address_proof", "income_certificate"],
+      "income_limit": 300000,
+      "validations": {
+        "aadhaar": "^[0-9]{12}$",
+        "phone": "^[0-9]{10}$",
+        "age_check": "age >= 18"
+      }
+    },
+    "driving_license": {
+      "min_age": 18,
+      "required_documents": ["aadhaar_card", "address_proof", "photo", "age_proof"],
+      "income_limit": null,
+      "validations": {
+        "aadhaar": "^[0-9]{12}$",
+        "phone": "^[0-9]{10}$",
+        "age_check": "age >= 18"
+      }
+    },
+    "birth_certificate": {
+      "min_age": 0,
+      "required_documents": ["hospital_certificate", "parent_id", "address_proof"],
+      "income_limit": null,
+      "validations": {
+        "phone": "^[0-9]{10}$"
+      }
+    },
+    "income_certificate": {
+      "min_age": 18,
+      "required_documents": ["aadhaar_card", "salary_slip", "bank_statement"],
+      "income_limit": null,
+      "validations": {
+        "aadhaar": "^[0-9]{12}$",
+        "phone": "^[0-9]{10}$",
+        "age_check": "age >= 18"
+      }
+    },
+    "caste_certificate": {
+      "min_age": 0,
+      "required_documents": ["aadhaar_card", "address_proof", "caste_proof"],
+      "income_limit": null,
+      "validations": {
+        "aadhaar": "^[0-9]{12}$",
+        "phone": "^[0-9]{10}$"
+      }
+    },
+    "domicile_certificate": {
+      "min_age": 18,
+      "required_documents": ["aadhaar_card", "address_proof", "residence_proof"],
+      "income_limit": null,
+      "validations": {
+        "aadhaar": "^[0-9]{12}$",
+        "phone": "^[0-9]{10}$",
+        "age_check": "age >= 18"
+      }
+    }
+  },
+  "common_validations": {
+    "name_min_length": 3,
+    "address_min_length": 10,
+    "aadhaar_length": 12,
+    "phone_length": 10,
+    "email_pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+  }
+}
